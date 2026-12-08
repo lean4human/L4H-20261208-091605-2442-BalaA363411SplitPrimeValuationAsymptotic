@@ -24,6 +24,30 @@
           "value": "该猜想给出了在由 −3 的平方根生成的二次域中分裂的每个素数对应的整数实坐标估值的精确首项增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "The factors at n = 0 and n = 1 give a(0) = a(1) = 1. The real coordinate is 1 modulo 3 for every n. The quotient in Lean is evaluated at n = 0 by total real division, and the limit is determined by n ≥ 1.",
+        "correspondence": {
+          "conclusion": "The valuation vₚ(a(n)) is asymptotic to n/(p−1). Equivalently, vₚ(a(n))/n tends to 1/(p−1).",
+          "correspondence": "Finset.range (n+1) includes both endpoints. Zsqrtd.re projects the correct coordinate. Primality and the congruence are explicit. Filter.atTop over ℕ and the real neighborhood express the limit of the normalized valuation.",
+          "definitions": "In the basis 1, √−3, a(n) is the integer constant coordinate of the inclusive product from k = 0 through n. The valuation of an integer a(n) is that of its absolute value.",
+          "hypotheses": "For each fixed natural prime p with p ≡ 1 mod 6, let the natural index n tend to infinity.",
+          "reviewer": "site-review-OizdiF2fjOPIksWrEB6C-lh6RCm5ND8MEF-wkGMrqVo",
+          "scope": "The target is the entire part (ii) for A363411. Part (i) concerns p = 2. A363412 uses the coefficient of √−3. Type classification and the exact five-adic formula are separate statements.",
+          "source_statement": "OEIS A363411 revision 18, COMMENT, the analogue of Moll’s conjecture 5.5, part (ii). The NAME and OFFSET fields fix the product and its zero-based index. Revision 2 records Bala’s original statement."
+        },
+        "dependencies": "Mathlib supplies the quadratic ring, integer p-adic valuation and real filters. The pinned TrureTuring real_one declaration establishes the modulo 3 congruence for this exact coordinate. The listed five-adic, type-1 and companion three-adic declarations settle separate questions.",
+        "domains": "Natural indices starting at zero, positive rational primes represented in ℕ, integer product coordinates, and a real-valued limit.",
+        "evidence": {
+          "audit_sha256": "1c3295d767ac22ac5cdf452b024772a105a226c2b2ee6064668b1ad1f7c204eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "455dbd9f433c5dcccd285e3850a6974cd849a5b53012f601bd616be929dad303"
+        },
+        "nonvacuity": "The least admissible prime is 7. The product coordinate is nonzero for every index and the limiting scale 1/(p−1) is positive.",
+        "preparer": "site-publication-0f2269d9ce90536657c2dba77c6553045fef8e99",
+        "reviewer": "site-review-OizdiF2fjOPIksWrEB6C-lh6RCm5ND8MEF-wkGMrqVo",
+        "source_sha256": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8",
+        "target_digest": "44e4808334e533b72af191299ffc011ac4a9648f0acc55d4a727f684564a8c65"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "0f2269d9ce90536657c2dba77c6553045fef8e99",
         "sha256": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44e4808334e533b72af191299ffc011ac4a9648f0acc55d4a727f684564a8c65"
     }
   }
