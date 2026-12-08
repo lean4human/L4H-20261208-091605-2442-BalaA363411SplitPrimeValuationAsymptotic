@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)=\\operatorname{Re}\\!\\left(\\prod_{k=0}^{n}(1+k\\sqrt{-3})\\right).",
+      "id": "integer-real-coordinate",
+      "lean_fragment": "(∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p\\equiv 1\\pmod{6}$",
+      "id": "all-split-primes",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p % 6 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "v_p(a(n))\\sim \\frac{n}{p-1}",
+      "id": "asymptotic-valuation",
+      "lean_fragment": "Filter.Tendsto\n      (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (1 / ((p : ℝ) - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f2269d9ce90536657c2dba77c6553045fef8e99",
+  "reading": {
+    "en": {
+      "contribution": "Part (ii) predicts the limiting ratio vₚ(a(n))/n = 1/(p−1) in the limit for each split prime p in the quadratic field ℚ(√−3).",
+      "credit": "Peter Bala added part (ii) in OEIS A363411 revision 2 on 1 June 2023. Revision 18 retains it. Victor H. Moll’s 2012 Conjecture 5.5 concerns the separate sequence A105750. Bala gives finite data for p = 7.",
+      "motivation": "Bala examines the growth of prime valuations of the integer real coordinate of a quadratic product, following Moll’s study of a Gaussian-integer sequence.",
+      "statement": "Bala conjectures that for every prime $p\\equiv 1\\pmod{6}$,\n$$\nv_p(a(n))\\sim \\frac{n}{p-1}\n\\qquad (n\\to\\infty).\n$$\nEquivalently, for each such prime the ratio $v_p(a(n))/n$ tends to $1/(p-1)$.",
+      "title": "Bala’s split-prime valuation asymptotic for OEIS A363411"
+    },
+    "zh": {
+      "contribution": "第 (ii) 项预测，对二次域 ℚ(√−3) 的每个分裂素数 p，比值 vₚ(a(n))/n 趋于 1/(p−1)。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363411 第 2 版增列第 (ii) 项。第 18 版保留原式。Victor H. Moll 于 2012 年提出的猜想 5.5 针对数列 A105750。Bala 给出了 p = 7 的有限数据。",
+      "motivation": "Bala 参照 Moll 对高斯整数数列的研究，考察二次整数乘积实坐标的素数估值如何随指标增长。",
+      "statement": "Bala 猜想，对每个满足 $p\\equiv 1\\pmod{6}$ 的素数 $p$，都有\n$$\nv_p(a(n))\\sim \\frac{n}{p-1}\n\\qquad (n\\to\\infty).\n$$\n等价地，对每个这样的素数，比值 $v_p(a(n))/n$ 趋于 $1/(p-1)$。",
+      "title": "Bala 关于 OEIS A363411 分裂素数估值的渐近猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091605-2442-BalaA363411SplitPrimeValuationAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The factors at n = 0 and n = 1 give a(0) = a(1) = 1. The real coordinate is 1 modulo 3 for every n. The quotient in Lean is evaluated at n = 0 by total real division, and the limit is determined by n ≥ 1.",
+    "correspondence": {
+      "conclusion": "The valuation vₚ(a(n)) is asymptotic to n/(p−1). Equivalently, vₚ(a(n))/n tends to 1/(p−1).",
+      "correspondence": "Finset.range (n+1) includes both endpoints. Zsqrtd.re projects the correct coordinate. Primality and the congruence are explicit. Filter.atTop over ℕ and the real neighborhood express the limit of the normalized valuation.",
+      "definitions": "In the basis 1, √−3, a(n) is the integer constant coordinate of the inclusive product from k = 0 through n. The valuation of an integer a(n) is that of its absolute value.",
+      "hypotheses": "For each fixed natural prime p with p ≡ 1 mod 6, let the natural index n tend to infinity.",
+      "reviewer": "site-review-OizdiF2fjOPIksWrEB6C-lh6RCm5ND8MEF-wkGMrqVo",
+      "scope": "The target is the entire part (ii) for A363411. Part (i) concerns p = 2. A363412 uses the coefficient of √−3. Type classification and the exact five-adic formula are separate statements.",
+      "source_statement": "OEIS A363411 revision 18, COMMENT, the analogue of Moll’s conjecture 5.5, part (ii). The NAME and OFFSET fields fix the product and its zero-based index. Revision 2 records Bala’s original statement."
+    },
+    "dependencies": "Mathlib supplies the quadratic ring, integer p-adic valuation and real filters. The pinned TrureTuring real_one declaration establishes the modulo 3 congruence for this exact coordinate. The listed five-adic, type-1 and companion three-adic declarations settle separate questions.",
+    "domains": "Natural indices starting at zero, positive rational primes represented in ℕ, integer product coordinates, and a real-valued limit.",
+    "nonvacuity": "The least admissible prime is 7. The product coordinate is nonzero for every index and the limiting scale 1/(p−1) is positive.",
+    "preparer": "site-publication-0f2269d9ce90536657c2dba77c6553045fef8e99",
+    "reviewer": "site-review-OizdiF2fjOPIksWrEB6C-lh6RCm5ND8MEF-wkGMrqVo",
+    "source_sha256": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8",
+    "target_digest": "44e4808334e533b72af191299ffc011ac4a9648f0acc55d4a727f684564a8c65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363411, revision 18 (27 Mar 2025), COMMENT (%C), the analogue of Moll’s conjecture 5.5, part (ii). NAME (%N) defines the real coordinate, and OFFSET (%O) starts the sequence at 0.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala states this conjecture in OEIS A363411 by analogy with Victor H. Moll’s conjecture 5.5 for A105750. Bala gives finite data for p = 7. The fixed TrureTuring dossier proves the exact 5-adic formula, the type-1 list through prime 101, and two 3-adic statements for the companion coordinate. Its real_one lemma gives the real-coordinate congruence modulo 3, and the dossier lists the split-prime asymptotic as open.",
+    "revision": "0f2269d9ce90536657c2dba77c6553045fef8e99",
+    "sha256": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8"
+  },
+  "source_digest": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8",
+  "sources": {
+    "README.md": {
+      "sha256": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen scoped BigOperators\n\n/-- The integer real coordinate of the A363411 product, with both endpoints included. -/\ndef balaA363411Real (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re\n\n/-- OEIS A363411, COMMENT, the analogue of Moll's conjecture 5.5, part (ii). -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → p % 6 = 1 →\n    Filter.Tendsto\n      (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (1 / ((p : ℝ) - 1)))\n",
+    "state": "preparing",
+    "target_digest": "44e4808334e533b72af191299ffc011ac4a9648f0acc55d4a727f684564a8c65"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The term at n = 0 is 1. The first four real coordinates are 1, 1, −5 and −32.",
+      "clause": "integer-real-coordinate",
+      "conclusion": "The Lean term is the integer a(n) whose valuation is sought.",
+      "definitions": "Zsqrtd (−3) is the quadratic integer ring in the basis 1, √−3. Projection .re is its integer constant coordinate.",
+      "dependencies": "Finset.range (n+1), multiplication in Zsqrtd (−3) and projection .re.",
+      "hypotheses": "Use the same integer k in the factor 1 + k√−3 as in the NAME field.",
+      "nonvacuity": "The real coordinate is 1 modulo 3 and therefore always nonzero.",
+      "quantifiers": "The coordinate is defined for every natural index n and the product ranges over 0 ≤ k ≤ n.",
+      "scope_and_credit": "Bala’s A363411 gives the real coordinate. Its companion A363412 uses the √−3 coordinate of the same product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime 7 is included. The prime 2 belongs to part (i).",
+      "clause": "all-split-primes",
+      "conclusion": "Each admissible p has the specified asymptotic slope.",
+      "definitions": "Nat.Prime p and p % 6 = 1 express precisely the prime and residue conditions.",
+      "dependencies": "Lean natural primality and remainder.",
+      "hypotheses": "Primality and the congruence are both required by part (ii).",
+      "nonvacuity": "Taking p = 7 meets both hypotheses.",
+      "quantifiers": "The statement applies to each prime p separately, with a universally quantified p.",
+      "scope_and_credit": "Part (ii) gives the split-prime range. Bala’s Type 2 classification additionally concerns behavior at primes outside this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value of the ratio at n = 0 leaves the atTop limit unaffected.",
+      "clause": "asymptotic-valuation",
+      "conclusion": "Tendsto of the valuation divided by n to 1/(p−1) is equivalent to Tendsto of the valuation divided by n/(p−1) to 1.",
+      "definitions": "padicValInt takes the valuation of the absolute value. The valuation and the natural index are cast to real numbers for division.",
+      "dependencies": "Mathlib integer valuation, real division and real neighborhoods along Filter.atTop.",
+      "hypotheses": "The integer a(n) is nonzero and p−1 is positive. On the tail n ≥ 1 the asymptotic comparison has a positive denominator.",
+      "nonvacuity": "The scale n/(p−1) is positive for every n ≥ 1. The source’s finite example p = 7 agrees with the product recurrence.",
+      "quantifiers": "Fix any admissible p and take n along the natural numbers to infinity.",
+      "scope_and_credit": "Bala’s conjecture is recorded in revisions 2 and 18. The finite p = 7 example and fixed TrureTuring results supply evidence within their stated ranges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "455dbd9f433c5dcccd285e3850a6974cd849a5b53012f601bd616be929dad303",
+  "repository": "lean4human/L4H-20261208-091605-2442-BalaA363411SplitPrimeValuationAsymptotic",
+  "reviewer_operation": "site-review-OizdiF2fjOPIksWrEB6C-lh6RCm5ND8MEF-wkGMrqVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, both published language versions and the frozen Lean target agree with the entire COMMENT part (ii) in OEIS A363411 revision 18. The revision 2 diff identifies Peter Bala as the author on 1 June 2023. Every index n is natural and the product includes both endpoints. Every fixed prime p congruent to 1 modulo 6 is covered. For n ≥ 1 and these primes, the ratio in the source equals (p−1) times the ratio in Lean, and p−1 is positive. The fixed TrureTuring dossier and Blueprint give adjacent results and the nonzero coordinate, and record split-prime asymptotics outside the settled scope.",
+  "source_digest": "ee0a033477c92022ec4920fbb7ef55d63407f1c3e710799037a7aae78cd54da8",
+  "target_id": "proposition"
+}
